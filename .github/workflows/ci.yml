@@ -1,10 +1,11 @@
 name: ci
 
+# 自動では回さない（2026-12-06 Tak 判断）。Actions の無料枠をほぼ使い切ったため。
+# 各スレッドは報告前に手元でテストを回し、マージは Tak の指示だけで行うので、CI は二重の確認になっていた。
+# 回したいとき（クラウドで作業して PostgreSQL のテストを手元で回せなかった PR など）は、Actions の画面か
+# `gh workflow run ci.yml --ref <ブランチ>` で手動で起動する。
 on:
-  pull_request:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   quality:
